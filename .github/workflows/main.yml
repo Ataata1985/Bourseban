@@ -18,7 +18,9 @@ jobs:
 
       - name: Extract project
         run: unzip -q BourseBan_Android_CloudBuild-1.zip
-
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build APK
         run: gradle --no-daemon -p BourseBan_Android assembleDebug
 
